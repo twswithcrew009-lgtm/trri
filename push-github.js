@@ -14,6 +14,7 @@ const FILES = [
   'server.js',
   'autosync.sh',
   'downloads.html',
+  'video-streamfree.html',
   'push-github.js'
 ];
 
