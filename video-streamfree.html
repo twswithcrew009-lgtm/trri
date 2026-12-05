@@ -153,27 +153,8 @@
     </div>
 
     <script>
-        // Auth guard — redirect to login if no server session or localStorage session
-        (async function() {
-            try {
-                const res = await fetch('/api/session', { credentials: 'same-origin' });
-                const data = await res.json();
-                if (!data.loggedIn) {
-                    window.location.replace('index.html?authRequired=1&redirect=video-stream.html');
-                }
-            } catch (e) {
-                // No server (e.g. GitHub Pages) — fall back to localStorage check
-                if (!localStorage.getItem('currentUser')) {
-                    window.location.replace('index.html?authRequired=1&redirect=video-stream.html');
-                }
-            }
-            localStorage.setItem('watchingRoom', '1');
-        })();
-
-        // Heartbeat keeps the server session alive while this room is open
-        const heartbeat = setInterval(() => {
-            fetch('/api/heartbeat', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
-        }, 30000);
+        // Free page — no login required
+        localStorage.setItem('watchingRoom', '1');
 
         // If the user closes the tab or navigates away, clear the watching flag
         window.addEventListener('beforeunload', () => {
@@ -191,10 +172,7 @@
             }
         }
 
-        async function logout() {
-            try {
-                await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
-            } catch (e) {}
+        function logout() {
             localStorage.removeItem('currentUser');
             window.location.replace('index.html');
         }
