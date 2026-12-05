@@ -40,6 +40,18 @@
             background-color: #000;
         }
 
+        .video-wrapper:fullscreen {
+            padding-bottom: 0;
+            height: 100%;
+            width: 100vw;
+        }
+
+        .video-wrapper:-webkit-full-screen {
+            padding-bottom: 0;
+            height: 100%;
+            width: 100vw;
+        }
+
         .video-wrapper iframe {
             position: absolute;
             top: 0;
@@ -147,7 +159,7 @@
 
             <div class="nav-links">
                 <a href="index.html">← Back Home</a>
-                <a href="#" onclick="toggleFullscreen()">Fullscreen</a>
+                <a href="#" onclick="toggleFullscreen(); return false;">Fullscreen</a>
                 <a href="#" onclick="logout()">🚪 Logout</a>
             </div>
         </div>
@@ -164,12 +176,18 @@
 
         function toggleFullscreen() {
             const videoWrapper = document.querySelector('.video-wrapper');
-            if (!document.fullscreenElement) {
-                videoWrapper.requestFullscreen().catch(err => {
-                    alert(`Error attempting to enable fullscreen: ${err.message}`);
-                });
+            const fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+            if (!fsElement) {
+                const request = videoWrapper.requestFullscreen || videoWrapper.webkitRequestFullscreen;
+                if (request) {
+                    request.call(videoWrapper).catch?.(err => {
+                        alert(`Error attempting to enable fullscreen: ${err.message}`);
+                    });
+                } else {
+                    alert('Fullscreen is not supported in this browser.');
+                }
             } else {
-                document.exitFullscreen();
+                (document.exitFullscreen || document.webkitExitFullscreen).call(document);
             }
         }
 
