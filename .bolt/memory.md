@@ -3,7 +3,8 @@
 ## Product intent & audience
 
 - Web app with a login/welcome flow; includes a streaming/video-watching feature.
-- Free video stream page (`video-streamfree.html`) planned — not yet confirmed as existing in the project.
+- Free video stream page (`video-streamfree.html`) hosts an embedded live stream — no login required to watch.
+- "AAA 2026" appears to be an event name (possibly sports/entertainment); exact meaning unconfirmed.
 
 ## Brand personality & voice
 
@@ -13,16 +14,17 @@
 
 - Welcome page has a stacked vertical button layout; new CTAs are added below existing ones with matching styling.
 - Multiple action buttons (Login, Watch stream) appear on the welcome screen; streaming is accessible without login.
+- Stream page uses a full-size (100% width/height) iframe embed with fullscreen allowed.
 
 ## Decisions, constraints & rationale
 
-- Added a "Watch AAA 2026 Here" button under the "Login Here" button, linking to `video-streamfree.html` (user-specified filename and text, kept verbatim).
+- "Watch AAA 2026 Here" button sits under "Login Here", linking to `video-streamfree.html` (user-specified filename and text, kept verbatim).
 - Streaming is intentionally available without authentication.
-- Deployment: project pushes to GitHub repo **twswithcrew009-lgtm/trri** (main branch) via a `push-github.js` script; a GitHub Pages deployment is already configured in the repo and publishes automatically.
-- Push requires a `GITHUB_TOKEN` secret that lives in Replit secrets (not available in the Bolt workspace); `video-streamfree.html` was added to the script's file list.
+- Stream source: now a Nimo TV embed (channel 91092672, `https://www.nimo.tv/embed/91092672`), replacing a previous OK.ru video. User-provided snippets may contain malformed HTML (e.g., stray quote in the embed URL) — fix syntax while preserving their intent.
+- Deployment: project pushes to GitHub repo **twswithcrew009-lgtm/trri** (main branch) via `push-github.js`; GitHub Pages is configured and publishes automatically. `video-streamfree.html` is in the script's file list.
+- Push requires a `GITHUB_TOKEN` secret living in Replit secrets (not available in the Bolt workspace).
 
 ## Open questions & assumptions
 
-- `video-streamfree.html` may not exist yet; button could 404 until created. Await user confirmation or request to build the page.
-- "AAA 2026" appears to be an event name (possibly sports/entertainment); exact meaning unconfirmed.
-- Actual push to GitHub must be run by the user (via Replit shell: `node push-github.js`) or done by manual upload; unconfirmed whether the user has completed this.
+- Whether the user has pushed the latest changes to GitHub (via Replit shell: `node push-github.js`) or by manual upload is unconfirmed; user must run the push themselves.
+- Exact meaning/branding of "AAA 2026" still unconfirmed.
